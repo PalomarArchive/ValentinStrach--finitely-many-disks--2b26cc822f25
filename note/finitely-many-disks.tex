@@ -1,0 +1,148 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,geometry,graphicx}
+\geometry{margin=2.6cm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{question}{Question}
+\newcommand{\R}{\mathbb R}
+\newcommand{\la}{\lambda}
+\title{Discs with free radii in a square:\\ finitely many optimal configurations for three discs or more}
+\author{Valentin Strach\\ \small Progresser en maths, \url{https://progresser-en-maths.com}}
+\date{23 December 2026. Not peer reviewed.}
+\begin{document}
+\maketitle
+\begin{abstract}
+Place $n$ non-overlapping discs in the unit square, with radii of our choice, so that the sum of the radii is as large as possible. For $n=2$ the optimal configurations form a continuum. We prove that for every $n\ge3$ there are only finitely many. Consequently, for $n\neq2$, every optimal configuration has $3n$ or $3n+1$ contacts. The proof shows that an infinity of optima forces a segment of optima, attaches to each disc an infinitesimal homothety, and excludes motion by counting faces in a triangulation that contains the contact graph. For local maxima the only flexible type has two tangent discs at opposite corners, and it occurs for every even $n$. The finiteness theorem and the contact count are formalised in Lean~4 with Mathlib. We do not address uniqueness.
+\end{abstract}
+
+\section{Statements}
+A \emph{configuration} is a labelled family of $n$ closed discs in $[0,1]^2$, with centres $p_i=(x_i,y_i)$ and radii $r_i\ge0$, such that $|p_i-p_j|\ge r_i+r_j$ for $i\ne j$. Put $S=\sum r_i$. A \emph{contact} is an equality in $|p_i-p_j|\ge r_i+r_j$ or in one of
+\[x_i\ge r_i,\quad x_i\le1-r_i,\quad y_i\ge r_i,\quad y_i\le1-r_i .\]
+The sides are denoted $L,R,B,T$ (left, right, bottom, top).
+
+\begin{theorem}\label{fin} For $n\ge3$, only finitely many configurations maximise $S$.\end{theorem}
+For $n=2$ the maximum is $2-\sqrt2$, because $r_1+r_2\le|p_1-p_2|\le\sqrt2\,(1-r_1-r_2)$, and it is attained by two tangent discs placed at opposite corners, for all $r_1,r_2\le\frac12$ with $r_1+r_2=2-\sqrt2$. So $n=2$ is the only case with infinitely many optima.
+
+\begin{corollary}\label{cont} If $n\ne2$, every configuration maximising $S$ has $3n$ or $3n+1$ contacts, and the gradients of the active constraints have rank $3n$.\end{corollary}
+
+Call a configuration \emph{diagonal} if two discs $a,b$ are tangent, $a$ touches the two sides at one corner, $b$ touches the two sides at the opposite corner, and every other disc lies in one of the two pockets between $a$ or $b$ and its corner.
+
+\begin{theorem}\label{loc} Let $z$ be a local maximum of $S$ which is a limit of other configurations with the same value of $S$. Then $z$ is diagonal; in particular $r_a+r_b=2-\sqrt2$.\end{theorem}
+
+\begin{figure}[ht]\centering\includegraphics[width=.86\textwidth]{configuration_diagonale.png}
+\caption{Left: a flexible local maximum for $n=4$. Right: moving one pocket disc to a free corner increases $S$. Contacts are drawn in red.}\label{fig}\end{figure}
+
+\section{From infinitely many optima to a segment}
+Write $z=(p_i,r_i)_i\in\R^{3n}$, let $c$ be the vector with $c\cdot z=S$, and write the constraints as $g\ge0$. Each $g$ is affine, or of the form $|p_i-p_j|-r_i-r_j$; hence it is convex.
+
+\begin{lemma}\label{pos} At a local maximum all radii are positive.\end{lemma}
+\begin{proof} Let $p$ be the position of a disc of radius $0$. Discs of positive radius contain $p$ at most on their boundary. At most two do, and they are then tangent at $p$; at most one does if $p$ is on a side, none if $p$ is a corner. So there are open uncovered regions arbitrarily near $p$. Move the disc into one of them, away from other discs of radius $0$, and enlarge it.\end{proof}
+So centres are distinct and all constraints are smooth near a local maximum $z$. Let
+\[K=\{v:\nabla g\cdot v\ge0\text{ for every contact }g\},\qquad N=\{v:\nabla g\cdot v=0\text{ for every contact }g\}.\]
+By convexity, if $v\in K$ then $z+tv$ is a configuration for small $t\ge0$. Hence $c\cdot v\le0$ on $K$, and $c\cdot v=0$ on $N$.
+
+\begin{lemma}\label{seg} If a local maximum $z$ is a limit of configurations $z_k\ne z$ with $S(z_k)=S(z)$, there is $v\ne0$ in $K$ with $c\cdot v=0$, and $z+tv$ is a configuration with the same $S$ for small $t\ge0$.\end{lemma}
+\begin{proof} Take for $v$ a limit point of $(z_k-z)/|z_k-z|$; then $|v|=1$ and $c\cdot v=0$. For a contact $g$ we have $g(z)=0\le g(z_k)$; dividing the first-order expansion of $g(z_k)-g(z)$ by $|z_k-z|$ and passing to the limit gives $\nabla g(z)\cdot v\ge0$. So $v\in K$, and $z+tv$ is a configuration for small $t\ge0$ as above. Only the functions $g$ are convex; the set of configurations is not.\end{proof}
+
+Let $z$ be as in Theorem~\ref{loc}, and $U$ a small open ball around $z$ in which no configuration has a larger $S$. Among the points of $U$ which are configurations with sum $S(z)$ and limits of other such configurations, choose one with the fewest contacts, and call it $z$ again. Such points exist by hypothesis, and numbers of contacts are integers, so the minimum is attained. Nearby configurations have a subset of the contacts of $z$. If $w\in K$ and $c\cdot w=0$, each $z+tw$ with $t>0$ small is a limit of other points of the same segment, so it is one of the points considered, and it cannot have fewer contacts than $z$. Therefore
+\begin{equation}\label{M}\text{if }w\in K,\ c\cdot w=0,\text{ then for small }t>0,\ z+tw\text{ has exactly the contacts of }z.\tag{M}\end{equation}
+In particular the vector $v$ of Lemma~\ref{seg} lies in $N$, so $d:=\dim N\ge1$. Let $w=(w_i,\rho_i)_i\in N$, where $w_i$ is the velocity of $p_i$ and $\rho_i$ that of $r_i$, and let $i,j$ be in contact, $u$ the unit vector from $p_j$ to $p_i$. As $|(r_i+r_j)u+t(w_i-w_j)|=r_i+r_j+t(\rho_i+\rho_j)$ for all small $t$ (both signs, since $-w\in N$),
+\begin{equation}\label{P} w_i-w_j=(\rho_i+\rho_j)\,u .\tag{P}\end{equation}
+Attach to disc $i$ the affine field $h_i(X)=w_i+\frac{\rho_i}{r_i}(X-p_i)$, an infinitesimal homothety or translation. Then \eqref{P} says that $h_i=h_j$ at the contact point, and a contact with a side says that the component of $h_i$ normal to this side vanishes along it.
+
+\section{Connectedness and triangles}
+In this section and the next three, $z$ is the configuration chosen above, so that \eqref{M} and \eqref{P} hold.
+\begin{lemma}\label{conn} Every connected component of the graph of disc-disc contacts touches the four sides, and there is only one component.\end{lemma}
+\begin{proof} Suppose a component does not touch $T$. A single disc touching both $L$ and $R$ has radius $\frac12$ and touches $T$; a single disc missing $T$ and one of $L,R$ could be moved away from its at most two contacts and enlarged. So the component has a disc-disc contact. Lift by one unit all its discs whose centre has maximal height. This $w$ is in $K$ and $c\cdot w=0$. By \eqref{M} no contact is lost, so these discs have only horizontal contacts and form the whole component. Lifting just one of them is then a vector of $N$ which contradicts \eqref{P}. The other sides are similar.
+
+If there were two components, the union of the closed discs of the first would contain an arc from $L$ to $R$ and that of the second an arc from $B$ to $T$. These arcs cross, but the two unions are disjoint.\end{proof}
+
+\begin{lemma}\label{tri} If two discs $i,j$ in contact both touch a third disc, or both touch one side, then $h_i=h_j$ for all $w\in N$.\end{lemma}
+\begin{proof} Third disc $k$: the relations \eqref{P} for the three pairs sum to $0$, as do the vectors $(r_i+r_j)u_{ij}$; the centres are not aligned, so $\rho_i+\rho_j=\kappa(r_i+r_j)$ for the three pairs with one $\kappa$, whence $\rho=\kappa r$, and the fields agree. Common side, say $L$: the first coordinates give $\rho_i-\rho_j=(\rho_i+\rho_j)\frac{r_i-r_j}{r_i+r_j}$, that is $\rho_ir_j=\rho_jr_i$. The fields have the same linear part and agree at a point.\end{proof}
+
+\section{Clusters}
+A disc-disc contact is an \emph{interface} if $h_i\ne h_j$ for some $w\in N$. \emph{Clusters} are the components of the graph formed by the other disc-disc contacts; all discs of a cluster have the same field, for each $w\in N$. Two clusters share at most one interface, since two fields which agree at two points are equal. By Lemma~\ref{conn} the graph formed by clusters and interfaces is connected.
+
+Let $p_0,p_1,p_2,p_3$ be the numbers of clusters touching no side, one side, two sides, and at least three sides, and $\sigma=p_1+p_2+p_3$. We speak of clusters of type $P_0,P_1,P_2,P_3$. The fields compatible with these sides form spaces of dimension $3$, $2$, $1$ (homotheties centred at a corner, or translations parallel to two opposite sides) and $0$. Let $D$ be the number of interfaces. There are at least two clusters: one common field would give $0=c\cdot w=\kappa S$ where $\kappa$ is the ratio, so a translation, which the four sides kill.
+
+Choose for each cluster a field $X\mapsto b+\kappa X$ compatible with the sides it touches, and put $w_i=b+\kappa p_i$, $\rho_i=\kappa r_i$ for its discs. This map is linear, and injective because the radii are positive. Its image, of dimension $3p_0+2p_1+p_2$, contains $N$, and its elements satisfy the equations $\nabla g\cdot w=0$ for the sides and for the contacts inside clusters. So $N$ is cut out of it by the equations of the interfaces, one scalar equation $u\cdot(w_i-w_j)=\rho_i+\rho_j$ for each. (The vector equation \eqref{P} is a consequence of \eqref{M} for the elements of $N$; it is not counted as two conditions.) Hence
+\begin{equation}\label{two}D\ge3p_0+2p_1+p_2-d.\end{equation}
+
+\begin{lemma}[Insertion]\label{ins} Insert the clusters one by one, each new one having an interface with an earlier one, and consider the restrictions of the elements of $N$ to the clusters already inserted. A new cluster adds no dimension if it touches a side, or if it has at least two interfaces with earlier clusters. Otherwise it adds at most one.\end{lemma}
+\begin{proof} By \eqref{P} the new field is prescribed at the contact points of these interfaces. These points are not on the sides of the square. A field compatible with a side and vanishing at a point off this side is $0$; so is a field vanishing at two points; the fields vanishing at one point form a space of dimension $1$.\end{proof}
+
+\section{Counting faces}
+\paragraph{The plane graph.} Let $G$ have as vertices the $n$ centres and the four sides, and as edges the $m$ contacts, the outer cycle $LTRB$, and the edge $LR$ drawn outside. To draw it, join centres to their contact points by radii, follow the perimeter of the square, and contract each side, deprived of small intervals near the corners, to a point. The contacts on a side keep their order along the perimeter. No disc of positive radius contains a corner, and two different contacts never use the same point, because two tangent discs already occupy the two opposite normal directions there. So $G$ is a simple plane graph with $n+4$ vertices and $m+5$ edges.
+
+\paragraph{Completion.} Add edges to $G$, keeping it simple and plane, as long as possible. We get a triangulation: each face is bounded by a triangle, each edge is on two different faces, and the faces at a vertex are in cyclic order. It has $3(n+4)-6$ edges, so the number $e$ of added edges satisfies
+\begin{equation}\label{E} e=3n+1-m\le1+d,\end{equation}
+since $m\ge\operatorname{rank}=3n-d$. The faces at the outer edge $LR$ are $LRT$ and $LRB$; each edge of the outer cycle is on one other face, called inner. A face is \emph{bad} if one of its edges is added. A bad face with $j$ added edges has $3-j\le2j$ other edges. Added edges have $2e$ sides, so
+\begin{equation}\label{bad}\text{the bad faces have at most }4e\text{ sides along edges of }G.\end{equation}
+
+\begin{lemma}\label{count} $D+\sigma\le2e\le2(1+d)$, and therefore
+\begin{equation}\label{four}3p_0+3p_1+2p_2+p_3\le2+3d.\end{equation}\end{lemma}
+\begin{proof} By Lemma~\ref{tri} the two faces at an interface are bad. This gives $2D$ sides in \eqref{bad}. We claim that each cluster touching a side of the square gives two more, along edges which are not interfaces. The cluster has a disc $x$ with an interface, because there is another cluster. This disc also has a contact which is not an interface, with a disc of its cluster, or with a side if it is alone in its cluster. Turn around $x$ from the interface, in each of the two directions, up to the first edge of $G$ that is not an interface. The edge just before it is an added edge or an interface, so the face between them is bad. If the two directions lead to the same edge, they use its two sides. Different clusters use different edges, so $2D+2\sigma\le4e$. Add \eqref{two}.\end{proof}
+
+\section{End of the classification}
+\begin{itemize}
+\item \emph{Case $p_3\ge1$.} Start the insertion from all clusters of type $P_3$, whose fields are $0$. Then $d\le p_0$, so \eqref{four} gives $3p_1+2p_2+p_3\le2$, hence $p_1=p_2=0$, and $3(p_0-d)\le2-p_3\le1$, hence $d\ge p_0$. Hence $d=p_0$, and each cluster of type $P_0$ is inserted with exactly one interface. There is no interface between two clusters with field $0$, so $D=p_0$. By \eqref{two}, $p_0\ge3p_0-p_0$, so $p_0=0$ and $d=0$, a contradiction.
+\item \emph{Case $p_3=0$, $p_2\ge1$.} Start from a cluster $C$ of type $P_2$. Then $d\le1+p_0$, so $3p_1+2p_2\le5$ by \eqref{four}. If $p_2=1$, then $p_1\le1$ and at most three sides are touched. So $p_2=2$ and $p_1=0$. Let $C'$ be the other cluster of type $P_2$. Now \eqref{four} gives $d\ge p_0+1$, so $d=p_0+1$, and each cluster of type $P_0$ is inserted with exactly one interface. Insert $C'$ as soon as it has an interface with a cluster already inserted. This cluster is then the one inserted just before $C'$, possibly $C$ itself, and $C'$ has no interface with the previous ones; so $C'$ has exactly one interface with earlier clusters, since two clusters share at most one. Clusters of type $P_0$ may follow $C'$. Counting each interface when its second cluster is inserted gives $D=p_0+1$, and \eqref{two} reads $p_0+1\ge3p_0+2-(p_0+1)$, so $p_0=0$.
+\item \emph{Case $p_3=p_2=0$.} Then $p_1\ge4$, and $d\le2+p_0$ by starting from a cluster of type $P_1$. By \eqref{four}, $3p_1\le8$, a contradiction.
+\end{itemize}
+So there are exactly two clusters $C,C'$, each touching two sides, and $D=d=1$. Together they touch the four sides, so \emph{no side is touched by both}. If $C$ touches $L,R$ and $C'$ touches $T,B$, the fields are a vertical and a horizontal translation, equal at a point, hence $0$. So, up to symmetry, $C$ touches $L,B$ and $C'$ touches $T,R$. Let $ab$ be the interface, $a\in C$, $b\in C'$.
+
+\paragraph{The two quadrilaterals.} The proof of Lemma~\ref{count} gives at least $2D+2\sigma=6$ sides along $G$ in bad faces. By \eqref{E}, $e\le1+d=2$. If $k$ is the number of bad faces, the number of these sides is $3k-2e$, and $k\le2e$. So $e=2$, then $3k\ge10$ and $k\le4$, whence $k=4$ and \emph{each bad face has exactly one added edge.} Let $abx$ be one of the two faces at $ab$. Exactly one of $ax$, $bx$ is added; suppose it is $ax$, the other case being the same with $a$ and $b$ exchanged. Let $axy$ be the other face at $ax$. Then $bx$, $ay$, $xy$ are in $G$ and $y\ne b$.
+
+Suppose $x$ is a disc. It is in $C'$, since $ab$ is the only interface. If $y$ is a disc, it touches $a\in C$ and $x\in C'$, so $ay$ or $xy$ is a second interface. If $y$ is a side, both clusters touch it. Both are impossible. So $x$ is a side touched by $b$, that is $x\in\{T,R\}$. If $y$ is a disc, it touches $a$ and is not $b$, so it is in $C$, which does not touch $x$. So $y$ is a side touched by $a$, that is $y\in\{L,B\}$. Finally $xy$ is not the edge $LR$, whose two faces are not bad. So $xy$ is $TL$ or $RB$.
+
+The two faces at $ab$ have different added edges, and each bad face has only one. So they lead to two different faces $axy$, hence not twice to the unique inner face at $TL$, nor twice to that at $RB$. Thus $a$ touches $L$ and $B$, and $b$ touches $T$ and $R$. The regions of $G$ bounded by $a,b,T,L$ and by $a,b,R,B$ (on the side which does not contain the outer faces $LRT$, $LRB$) are each the union of two faces, so there is no vertex inside.
+
+\paragraph{The pockets.} Return to the square, before the contraction of the sides. The radii from $a$ to $L$ and $B$, from $b$ to $T$ and $R$, and the segment $ab$ cut the square into four regions. Let $a$ have centre $(r,r)$ and $b$ centre $(1-s,1-s)$. As $a$ and $b$ are tangent, $\sqrt2(1-r-s)=r+s$, that is $r+s=2-\sqrt2<1$. Two of the regions are the corner squares $[0,r]^2$ and $[1-s,1]^2$. The other two correspond to the two regions above, because the contraction keeps the order of the contacts along the perimeter; so they contain no centre. All other centres are therefore in the corner squares. The other discs do not cross the radii of $a$ and $b$, so they lie in the corner squares, that is, in the two pockets. So the chosen configuration is diagonal. Now let the ball $U$ shrink to the original configuration. For a subsequence, the labels of $a$ and $b$, the pair of corners, and the pocket of each other disc are constant; the conditions which define a diagonal configuration are then equalities and weak inequalities, and they pass to the limit. This proves Theorem~\ref{loc}.
+
+\section{Proof of Theorem~\ref{fin} and Corollary~\ref{cont}}
+\begin{lemma}[Replacement]\label{rep} Let $n\ge3$. Suppose that in a configuration a disc $a$ has centre $(r,r)$ and radius $r<\frac12$, a disc $b$ has centre $(1-s,1-s)$ and radius $s<\frac12$, and each other disc lies in $[0,r]^2$ or in $[1-s,1]^2$. Then $S$ is not maximal.\end{lemma}
+\begin{proof} Put $t=(1-\frac1{\sqrt2})^2=\frac{3-2\sqrt2}2$. A disc of radius $v$ lying in $[0,r]^2$ and different from $a$ has its centre in $[v,r-v]^2$, at distance at most $\sqrt2(r-v)$ from $(r,r)$. So $r+v\le\sqrt2(r-v)$, whence $v\le(3-2\sqrt2)r<t$. The same holds near $b$. Remove one such disc, and place a disc of radius $t$ with centre $(t,1-t)$. For the disc $a$,
+\[(r-t)^2+(1-t-r)^2-(r+t)^2=(1-r-t)^2-4rt\ge0,\]
+because $\sqrt r+\sqrt t\le\frac1{\sqrt2}+1-\frac1{\sqrt2}=1$; and similarly for $b$. The new disc lies in $[0,2t]\times[1-2t,1]$, which does not meet the two corner squares since $2t<\frac12$. The sum has increased.\end{proof}
+
+The set of maximisers is compact. If it is infinite, it has an accumulation point, and the previous sections give a maximiser which is diagonal and in which the clusters of $a$ and $b$ touch exactly two sides each. (We use the configuration chosen for \eqref{M}, not a limit of such.) So $r,s<\frac12$, since a disc of radius $\frac12$ touches the four sides. For $n\ge3$ this contradicts Lemma~\ref{rep} and proves Theorem~\ref{fin}.
+
+For the corollary, every maximiser is now isolated (for $n=1$ this is clear). If a nonzero $w\in K$ had $c\cdot w=0$, all $z+tw$ with $t\ge0$ small would be maximisers, by the convexity argument before Lemma~\ref{seg}. So $N=0$, the rank is $3n$, and $m\ge3n$; and \eqref{E} with $e\ge0$ gives $m\le3n+1$.
+
+\section{Flexible local maxima exist}
+\begin{proposition} For every even $n=2k$ there is a one-parameter family of local maxima: two stacks of $k$ discs in opposite corners, each disc tangent to the two sides and to the next one, the two largest being tangent. For $n\ge4$ they are not global maxima.\end{proposition}
+\begin{proof} Let $\mu_j$ be the multiplier of the $j$-th disc of a stack (from the corner) with each side, and $\nu_j$ that of its contact with the next disc, $\nu_0=0$. The conditions at disc $j$ are $\nu_j=\nu_{j-1}+\sqrt2\,\mu_j$ and $\nu_{j-1}+\nu_j+2\mu_j=1$. So $\mu_j=\frac{1-2\nu_{j-1}}{2+\sqrt2}$ and $1-2\nu_j=(3-2\sqrt2)(1-2\nu_{j-1})$: all multipliers are positive, and both stacks give the same $\nu_k$. A vector of $N$ moves each centre along the diagonal, with $w_j=\pm(\rho_j,\rho_j)$, and the contacts inside a stack determine all its $\rho_j$ from one of them; the central contact links the two stacks. So $\dim N=1$ and $N$ is the direction of the family. Near a member with $r,s<\frac12$, write a configuration as $z''+\delta$ with $z''$ in the family and $\delta\perp N$. With $a_g=\nabla g\cdot\delta\ge-C|\delta|^2$ and $|(a_g)_g|\ge\sigma|\delta|$, the change of $S$ is $-\sum\la_ga_g\le-\kappa|\delta|+C'|\delta|^2\le0$. The last claim is Lemma~\ref{rep}.\end{proof}
+
+\section{Formalisation}
+A Lean~4 development with Mathlib accompanies this note. For global maxima it proves, without additional hypotheses and with the three usual axioms of Mathlib only: an optimal configuration exists; Theorem~\ref{fin} (\texttt{finite\_optimal}); $n=2$ is the only case with infinitely many optima (\texttt{infinite\_optimal\_iff\_two}); every optimal configuration has $3n$ or $3n+1$ contacts for $n\ge3$ (\texttt{contacts\_optimal}); all its radii are positive (\texttt{radius\_pos}); and there are infinitely many optima if and only if some segment consists of optima (\texttt{infinite\_optimal\_iff}). The definitions and these statements are collected in one short file, \texttt{Challenge.lean}, and the Lean kernel checks the proofs against it. The library also contains the rest of Corollary~\ref{cont}, the count for all $n\ne2$ and the rank $3n$ (\texttt{contacts\_optimal\_of\_ne\_two}, \texttt{finrank\_quotient\_keep}). \textbf{Not formalised}: Theorem~\ref{loc} on local maxima and the examples of Section~8.
+
+The formal proof follows Sections 2 to 7 with one change, which avoids the topology of the plane. The topological completion is replaced by a regular (weighted Delaunay) triangulation of the discs, the sides being replaced by far points, after a small perturbation to general position. Every contact is an edge of it, because the contact point has power $0$ with respect to its two discs and positive power with respect to the others. Faces are then sets on which an affine function supports the lifted points, the number of triangles is bounded by an injection, and the crossing of two paths follows from a parity count.
+
+\section{Earlier work}
+Elser \cite{elser} considered the sum of free radii in a disc in 2010; he noted that the constraints are reverse convex, that an optimum can be found with at least $3n$ contacts, and used Euler's formula to bound contacts. The closest published work we know is that of Connelly and Zhang \cite{cz} on circle packings with a given planar contact graph and flexible radii, without container: they compute the $3n-m-3$ degrees of freedom, give stress conditions for rigidity to first and second order, and maximise the sum of radii under $r_i\le1$ in an example. For generic fixed radii, contact counts are the subject of \cite{iso,sticky}. The proof for the triangle by the MinMax Arena contributor zzzcy \cite{minmax} uses the perturbation $\pm v$ and convexity to select an optimum with $3n$ contacts, whose contact graph is then a triangulation. The passage from first-order motions to motions by convexity is classical in the rigidity of packings \cite{connelly,dtsc}, and fields of homotheties are close to parallel drawings \cite{sw}. For $n=2$ the continuum is mentioned on Friedman's page \cite{friedman}. We found neither the finiteness theorem nor the exclusion of flexible optima by such fields in the literature. We searched the web, arXiv, OpenAlex and zbMATH Open, but not MathSciNet, CNKI or Google Scholar; this does not establish priority, and we would be grateful for references.
+
+\section{Questions}
+\begin{question}For which $n$ is the optimal configuration unique up to symmetry and relabelling?\end{question}
+\begin{question}Which convex containers have flexible optimal configurations?\end{question}
+
+\section*{Contributions and use of AI}
+Valentin Strach chose the problem, asked for the conjecture that $n=2$ is the only infinite case to be settled, and proposed the approach by limits of optimal configurations, normalised displacements and convexity. The rest of the proofs, the programs, the Lean code and the text were produced by Claude Opus~5.6 (Anthropic) under his direction. Four separate instances of the same model checked a first version of the proof or searched for counterexamples ($n\le8$), and Codex (OpenAI) reviewed it as well; no fatal error was found. Codex proposed the replacement disc of Lemma~\ref{rep}. The completion to a triangulation and the short case analysis were written after these reviews and checked by one more separate instance of Claude, and then by the formal proof for global maxima. A second review by Codex compared the formal statements with this note, rebuilt the Lean project, reread Sections 2 to 6 without finding a gap that invalidates the proof, and suggested several clarifications which are included here; it also supplied the Lean proof of the rank and of the count for $n\ne2$. No mathematician has reviewed the note or the formal statements yet.
+
+\begin{thebibliography}{99}
+\bibitem{connelly} R.~Connelly, \emph{Rigidity of packings}, European J. Combin. 29 (2008), 1862--1871.
+\bibitem{iso} R.~Connelly, S.~J.~Gortler, E.~Solomonides, M.~Yampolskaya, \emph{The isostatic conjecture}, arXiv:1702.08442.
+\bibitem{sticky} R.~Connelly, S.~J.~Gortler, L.~Theran, \emph{Rigidity for sticky discs}, arXiv:1809.02006.
+\bibitem{cz} R.~Connelly, Z.~Zhang, \emph{Rigidity of circle packings with flexible radii}, Discrete Comput. Geom. 74 (2025), arXiv:2206.07165.
+\bibitem{dtsc} A.~Donev, S.~Torquato, F.~H.~Stillinger, R.~Connelly, \emph{A linear programming algorithm to test for jamming in hard-sphere packings}, J. Comput. Phys. 197 (2004), 139--166.
+\bibitem{elser} V.~Elser, \emph{A circle packing conjecture}, MathOverflow, question 38086, 2010, \url{https://mathoverflow.net/questions/38086/a-circle-packing-conjecture}.
+\bibitem{friedman} E.~Friedman, \emph{Erich's Packing Center}.
+\bibitem{minmax} zzzcy, \emph{Circles in a triangle: optimality of the sum of radii}, MinMax Arena, 2026, \url{https://minmaxarena.com/en/proofs/circles-in-triangle-radii-optimality}.
+\bibitem{sw} B.~Servatius, W.~Whiteley, \emph{Constraining plane configurations in computer-aided design: combinatorics of directions and lengths}, SIAM J. Discrete Math. 12 (1999), 136--153.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Disks.optimal_nonempty",
+    "Disks.finite_optimal",
+    "Disks.infinite_optimal_iff_two",
+    "Disks.contacts_optimal",
+    "Disks.radius_pos",
+    "Disks.infinite_optimal_iff"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

@@ -1,0 +1,120 @@
+version: "v0.4"
+project:
+  name: "Discs with free radii in a square: finitely many optimal configurations for three discs or more"
+  description: >-
+    Place n labelled non-overlapping discs in the unit square so that the sum of the radii is maximal.
+    We prove that for n >= 3 there are only finitely many optimal configurations, that two discs are
+    the only case with infinitely many, and that for n >= 3 every optimal configuration has 3n or
+    3n + 1 contacts.
+  authors: ["Valentin Strach"]
+  responsible_maintainers: ["Valentin Strach"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.MG", "math.OC"]
+  msc2020: ["52C15", "52C25"]
+
+sources:
+  - title: "Discs with free radii in a square: finitely many optimal configurations for three discs or more"
+    type: original-proof
+    relationship: other
+    location: "note/finitely-many-disks.pdf in this repository"
+    note: >-
+      Theorem 1 and Corollary 2 are formalised (the selected declaration states the contact count for
+      n >= 3; the count for n != 2 and the rank are proved in the library), with a regular triangulation instead of a
+      topological completion. Theorem 3 (local maxima) and section 8 are not.
+      PRIOR_WORK.md states what was searched; priority is not claimed.
+  - title: "A circle packing conjecture"
+    id: "https://mathoverflow.net/questions/38086/a-circle-packing-conjecture"
+    authors: ["Veit Elser"]
+    type: web discussion
+    relationship: background
+    note: >-
+      Sum of free radii in a disc: reverse convexity, an optimum with at least 3n contacts, and
+      Euler's formula to bound contacts. Our proof uses the same convexity remark and a similar count.
+    author_endorsement: not-contacted
+  - title: "Circles in a triangle: optimality of the sum of radii"
+    id: "https://minmaxarena.com/en/proofs/circles-in-triangle-radii-optimality"
+    authors: ["zzzcy"]
+    type: other
+    relationship: background
+    note: >-
+      Positive radii, and selection of an optimum with 3n contacts by a perturbation in two opposite
+      directions and convexity, for discs in a triangle. Our selection of an optimum with the fewest
+      contacts is close to it. Finiteness is not stated there.
+    author_endorsement: not-contacted
+  - title: "Rigidity of circle packings with flexible radii"
+    id: "https://arxiv.org/abs/2206.07165"
+    authors: ["Robert Connelly", "Zhen Zhang"]
+    type: other
+    relationship: background
+    note: "Closest published work found: degrees of freedom and rigidity for a fixed planar contact graph, without container."
+    author_endorsement: not-contacted
+
+status:
+  scope: >-
+    Global maxima: existence, finiteness for n >= 3, infinitely many if and only if n = 2, contact
+    counts 3n and 3n + 1 for n >= 3, positive radii, segments of maxima. Not formalised: the
+    classification of flexible local maxima and the examples of section 8 of the note.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        The agent wrote the informal proofs, the Lean statements and proofs, the numerical checks and
+        the documentation.
+      prompting_notes: >-
+        The maintainer chose the topic and proposed the approach by limits of optimal configurations,
+        normalised displacements and convexity.
+    - method: agent
+      models: ["Codex (OpenAI)"]
+      framework: "Codex"
+      tool_setup: >-
+        Two reviews of the paper proof and of the Lean development. Codex proposed the replacement
+        disc of Lemma 10 and supplied the Lean proof of the rank and of the contact count for n != 2.
+
+fidelity:
+  divergences: >-
+    Configurations are labelled; symmetric or relabelled configurations are counted separately. The
+    condition for two discs is that the distance of the centres is at least the sum of the radii,
+    which for a zero radius also excludes a point inside another disc.
+
+review:
+  status: unchecked
+  reviewers: []
+  notes: >-
+    No human review of the formal statements has been made yet. An AI system (Codex, OpenAI) compared
+    the six selected statements with the note, rebuilt the project separately and found no discrepancy.
+
+alignment:
+  namespace: Disks
+  statements:
+    - source: "Note, Theorem 1"
+      lean: Disks.finite_optimal
+      module: Solution
+      status: proved
+    - source: "Note, section 1: n = 2 is the only case with infinitely many optima"
+      lean: Disks.infinite_optimal_iff_two
+      module: Solution
+      status: proved
+    - source: "Note, Corollary 2, contact counts for n >= 3"
+      lean: Disks.contacts_optimal
+      module: Solution
+      status: proved
+    - source: "Existence of a maximum, by compactness"
+      lean: Disks.optimal_nonempty
+      module: Solution
+      status: proved
+    - source: "Note, Lemma 4, for global maxima"
+      lean: Disks.radius_pos
+      module: Solution
+      status: proved
+    - source: "Note, Lemma 5 with compactness, for global maxima"
+      lean: Disks.infinite_optimal_iff
+      module: Solution
+      status: proved

@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Discs with free radii in a square: finitely many optimal configurations for three discs or more"
+type: software
+authors:
+  - family-names: Strach
+    given-names: Valentin
+    affiliation: Progresser en maths
+date-released: 2026-12-23
+version: 1.0.0
+license: Apache-2.0
+repository-code: "https://github.com/ValentinStrach/finitely-many-disks"
+abstract: >-
+  For n >= 3 discs with free radii in the unit square, only finitely many configurations maximise the
+  sum of the radii; n = 2 is the only case with infinitely many. Lean 4 formalisation and note.
