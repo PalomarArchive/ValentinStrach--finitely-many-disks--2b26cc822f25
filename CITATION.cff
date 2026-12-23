@@ -8,6 +8,11 @@ authors:
     affiliation: Progresser en maths
 date-released: 2026-12-23
 version: 1.0.0
+doi: 10.5281/zenodo.25560930
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25560931
+    description: Version 1.0.0
 license: Apache-2.0
 repository-code: "https://github.com/ValentinStrach/finitely-many-disks"
 abstract: >-

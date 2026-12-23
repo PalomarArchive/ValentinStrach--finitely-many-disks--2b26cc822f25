@@ -1,5 +1,9 @@
 # Discs with free radii in a square
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25560930.svg)](https://doi.org/10.5281/zenodo.25560930)
+
+Archived on Zenodo: version 1.0.0, DOI [10.5281/zenodo.25560931](https://doi.org/10.5281/zenodo.25560931); all versions, DOI [10.5281/zenodo.25560930](https://doi.org/10.5281/zenodo.25560930).
+
 `n` non-overlapping discs, with radii of our choice, lie in the unit square, and the sum of their radii is as large as possible. **For three discs or more, there are only finitely many optimal configurations.** Two discs are the only case with infinitely many. Both statements are proved in Lean 4 with Mathlib.
 
 **What is not established.** The classification of flexible *local* maxima is proved on paper only. This work has not been peer reviewed and no mathematician has read it yet. We found no earlier proof of the finiteness theorem, but the search was limited and priority is not claimed (`PRIOR_WORK.md`).
