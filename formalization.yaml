@@ -24,6 +24,17 @@ sources:
       n >= 3; the count for n != 2 and the rank are proved in the library), with a regular triangulation instead of a
       topological completion. Theorem 3 (local maxima) and section 8 are not.
       PRIOR_WORK.md states what was searched; priority is not claimed.
+  - title: "Contact recovery and the optimum for twenty-six disks in a square"
+    id: "https://github.com/hezizhan132-collab/circle26"
+    authors: ["Mr.He"]
+    type: other
+    relationship: background
+    note: >-
+      Closest work found, dated 15 December 2026, earlier than ours and found after our version 1.0.0; not used in
+      our proof. For every n: at most 3n + 1 contacts, and an optimum of greatest Euclidean norm has 3n or 3n + 1
+      contacts and is recovered from a finite set of contact lists. Finiteness of all optima for every n >= 3 is
+      not stated. Optimality and uniqueness up to symmetry are claimed for n = 26; we have not checked them.
+    author_endorsement: not-contacted
   - title: "A circle packing conjecture"
     id: "https://mathoverflow.net/questions/38086/a-circle-packing-conjecture"
     authors: ["Veit Elser"]
@@ -48,7 +59,7 @@ sources:
     authors: ["Robert Connelly", "Zhen Zhang"]
     type: other
     relationship: background
-    note: "Closest published work found: degrees of freedom and rigidity for a fixed planar contact graph, without container."
+    note: "Closest journal article found: degrees of freedom and rigidity for a fixed planar contact graph, without container."
     author_endorsement: not-contacted
 
 status:

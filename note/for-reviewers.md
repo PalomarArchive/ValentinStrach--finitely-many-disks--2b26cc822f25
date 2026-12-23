@@ -22,6 +22,6 @@ Steps 1 to 6 are all in Lean, with a regular triangulation instead of a topologi
 
 Questions:
 
-1. Is the finiteness theorem, or the exclusion of flexible optima by such fields, already known? The closest work we found is Connelly and Zhang, *Rigidity of circle packings with flexible radii* (Discrete Comput. Geom. 74, 2025).
+1. Is the finiteness theorem, or the exclusion of flexible optima by such fields, already known? The closest works we found are Mr.He, *Contact recovery and the optimum for twenty-six disks in a square* (preprint, 15 December 2026, https://github.com/hezizhan132-collab/circle26), which treats selected optima only, and Connelly and Zhang, *Rigidity of circle packings with flexible radii* (Discrete Comput. Geom. 74, 2025).
 2. Is there a shorter proof, for instance from inversive rigidity of planar disc packings?
 3. For which convex containers does the argument survive?

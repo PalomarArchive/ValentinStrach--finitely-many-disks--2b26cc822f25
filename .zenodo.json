@@ -12,7 +12,7 @@
       "affiliation": "Progresser en maths"
     }
   ],
-  "description": "<p>Place n non-overlapping discs in the unit square, with radii of our choice, so that the sum of the radii is as large as possible. For n = 2 the optimal configurations form a continuum. We prove that for every n &ge; 3 there are only finitely many, so that n = 2 is the only case with infinitely many, and that for n &ne; 2 every optimal configuration has 3n or 3n + 1 contacts. These statements on global maxima are formalised in Lean 4 with Mathlib. The note also classifies the flexible local maxima; this part is proved on paper only. Uniqueness is not addressed.</p><p>Contributions: Valentin Strach chose the problem, directed the work and proposed the approach by limits of optimal configurations. The rest of the proofs, the Lean code and the text were written by Claude Opus 5.6 (Anthropic) under his direction. Codex (OpenAI) reviewed the work, proposed one step of the proof (replacement disc) and supplied the Lean proof of the rank and of the contact count for n &ne; 2. Not peer reviewed; priority is not claimed.</p>",
+  "description": "<p>Place n non-overlapping discs in the unit square, with radii of our choice, so that the sum of the radii is as large as possible. For n = 2 the optimal configurations form a continuum. We prove that for every n &ge; 3 there are only finitely many, so that n = 2 is the only case with infinitely many, and that for n &ne; 2 every optimal configuration has 3n or 3n + 1 contacts. These statements on global maxima are formalised in Lean 4 with Mathlib. The note also classifies the flexible local maxima; this part is proved on paper only. Uniqueness is not addressed.</p><p>Contributions: Valentin Strach chose the problem, directed the work and proposed the approach by limits of optimal configurations. The rest of the proofs, the Lean code and the text were written by Claude Opus 5.6 (Anthropic) under his direction. Codex (OpenAI) reviewed the work, proposed one step of the proof (replacement disc) and supplied the Lean proof of the rank and of the contact count for n &ne; 2. Not peer reviewed; priority is not claimed. Version 1.0.1 cites the preprint of Mr.He (15 December 2026), the closest work we know, found after version 1.0.0; the Lean code is unchanged.</p>",
   "keywords": [
     "disc packing",
     "circle packing",
@@ -30,6 +30,11 @@
     },
     {
       "identifier": "https://mathoverflow.net/questions/38086/a-circle-packing-conjecture",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/hezizhan132-collab/circle26",
       "relation": "references",
       "scheme": "url"
     }

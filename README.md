@@ -6,7 +6,7 @@ Archived on Zenodo: version 1.0.0, DOI [10.5281/zenodo.25560931](https://doi.org
 
 `n` non-overlapping discs, with radii of our choice, lie in the unit square, and the sum of their radii is as large as possible. **For three discs or more, there are only finitely many optimal configurations.** Two discs are the only case with infinitely many. Both statements are proved in Lean 4 with Mathlib.
 
-**What is not established.** The classification of flexible *local* maxima is proved on paper only. This work has not been peer reviewed and no mathematician has read it yet. We found no earlier proof of the finiteness theorem, but the search was limited and priority is not claimed (`PRIOR_WORK.md`).
+**What is not established.** The classification of flexible *local* maxima is proved on paper only. This work has not been peer reviewed and no mathematician has read it yet. We found no earlier proof of the finiteness theorem, but the search was limited and priority is not claimed (`PRIOR_WORK.md`). The closest work we know, [Mr.He's preprint of 15 December 2026](https://github.com/hezizhan132-collab/circle26), already gives the bound of `3n + 1` contacts and finitely many optimal configurations *of a selected kind* for every `n`; it does not state finiteness of all of them for every `n >= 3`.
 
 | Statement | Support |
 |---|---|
